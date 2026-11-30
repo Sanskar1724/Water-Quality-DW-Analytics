@@ -222,3 +222,9 @@ Working rule: **explain each step first, then build it, then walk through the re
 - **Example result:** roll-up to region gives Territory 24.3%, South 16.4%, Northeast 9.1%, Midwest 4.2%, West 3.5% exceedance (matches the EDA).
 - **Demo:** `docs/DEMO_SCRIPT.md`: start commands, what to show and say per step, and likely viva questions with answers.
 - **Not done:** the Power BI .pbix (to be built by the team with `POWERBI_BUILD_GUIDE.md`), OLAP interpretation text in `OLAP_OPERATIONS.md`, the Citus distributed DW (the teammate's version is used), and a written architecture evaluation folder (summary table in the demo script).
+
+## 2026-11-30: AquaStream web dashboard (`11_web_dashboard/`)
+- **What:** A React + Vite single-page site for presenting the project, ready for free Vercel hosting. Water theme (animated waves, light rays, bubbles, page darkens with depth), 8 sections: hero, problem gauges, pipeline, parameter explorer, US site map, batch + live-replay warehouses, cleaning (DT vs NB), mining.
+- **Data:** `scripts/build_data.py` writes ~0.9 MB of JSON from the result tables and the analytical mart (same numbers as the notebooks: 3,772,033 ready rows, 7.76% exceedance, 2.59% high-risk; tree confusion matrix 151,252 / 50,661 / 785 / 8,657).
+- **Checked:** production build passes (226 KB gzip); every section viewed in the browser at desktop and phone width; no console errors during the live replay.
+- **Fixes:** animations no longer hide content if they don't run; the alert feed duplicated items (state updater with side effects) → position kept in a ref; sideways scroll on phones from gauge wave paths → `overflow-x: clip`.

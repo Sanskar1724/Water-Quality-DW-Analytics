@@ -28,3 +28,8 @@ Thumbs.db
 .idea/
 ~$*.docx
 *.log
+
+# ---- Web dashboard (11_web_dashboard) ----
+node_modules/
+dist/
+.vercel/
