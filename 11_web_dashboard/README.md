@@ -1,5 +1,7 @@
 # AquaStream: web dashboard
 
+**Live:** https://water-quality-dw-analytics.vercel.app/
+
 A single-page React site that presents the whole AquaStream project (problem → pipeline → warehouses → mining) with a water theme and live, clickable charts.
 
 **Stack:** React 18 + Vite 5, Recharts, framer-motion, d3-geo. No backend: all data is static JSON in `public/data/`, built from the project's own results.
