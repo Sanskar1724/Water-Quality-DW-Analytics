@@ -1,0 +1,35 @@
+<section id="findings" data-transition="fade">
+<p class="eyebrow rise">04 · WHAT THE DATA SAYS · 16 OLAP QUERIES</p>
+<h2 class="title rise" style="--i:1">Unsafe water clusters in summer, in the South and in low oxygen</h2>
+<div class="grid3">
+<div class="card rise" style="--i:2">
+<p class="tag">WHICH</p>
+<p class="h3">Low oxygen</p>
+<p class="num warn">18.2%</p>
+<p class="label">of dissolved-oxygen readings fall below 5 mg/L, almost twice the next worst parameter (turbidity, 10.5%).</p>
+</div>
+<div class="card rise" style="--i:3">
+<p class="tag">WHERE</p>
+<p class="h3">The South</p>
+<div class="bars">
+<div class="bar-row"><p class="bar-name">Territories</p><div class="track"><div class="fill warn" style="width:97%"></div></div><p class="bar-val">24.3%</p></div>
+<div class="bar-row"><p class="bar-name">South</p><div class="track"><div class="fill warn" style="width:66%"></div></div><p class="bar-val">16.4%</p></div>
+<div class="bar-row"><p class="bar-name">Northeast</p><div class="track"><div class="fill" style="width:36%"></div></div><p class="bar-val">9.1%</p></div>
+<div class="bar-row"><p class="bar-name">Midwest</p><div class="track"><div class="fill" style="width:17%"></div></div><p class="bar-val">4.2%</p></div>
+<div class="bar-row"><p class="bar-name">West</p><div class="track"><div class="fill" style="width:14%"></div></div><p class="bar-val">3.5%</p></div>
+</div>
+<p class="label">Share of all readings past a limit. Territories have only 171 sites.</p>
+</div>
+<div class="card rise" style="--i:4">
+<p class="tag">WHEN</p>
+<p class="h3">Summer</p>
+<div class="pair">
+<div><p class="num warn">25.9%</p><p class="label">oxygen failures in summer</p></div>
+<div><p class="num">7.7%</p><p class="label">in winter</p></div>
+</div>
+<p class="label">Warm water holds less oxygen, so failures more than triple. The worst month overall was July 2025.</p>
+</div>
+</div>
+<div class="foot"><p class="foot-t">AquaStream</p><p class="foot-t">05 / 07</p></div>
+<aside>These answers come from 16 OLAP queries on the batch warehouse: roll-up, drill-down, slice, dice, pivot, CUBE, ROLLUP and GROUPING SETS. Three patterns repeat everywhere. Which: dissolved oxygen is the weak point, at 18.2%. Where: rolling up to region, the South fails 16.4% of the time, against 3.5% in the West. Territories are higher still, but they have only 171 sites, so we treat that figure with care. When: slicing dissolved oxygen by season, failures rise from 7.7% in winter to 25.9% in summer, because warm water holds less oxygen. The worst month overall was July 2025, at 16.1% of all readings.</aside>
+</section>

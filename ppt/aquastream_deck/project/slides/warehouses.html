@@ -1,0 +1,28 @@
+<section id="warehouses" class="alt" data-transition="fade">
+<p class="eyebrow rise">03 · TWO WAREHOUSES</p>
+<h2 class="title rise" style="--i:1">History for reports. Seconds for alerts.</h2>
+<div class="grid2">
+<div class="card rise" style="--i:2">
+<p class="h3">Batch warehouse</p>
+<p class="sub">PostgreSQL · fact constellation</p>
+<div class="tiles">
+<div class="tile"><p class="num">3.77M</p><p class="label">facts loaded, every one traced to its source row</p></div>
+<div class="tile"><p class="num">11 / 11</p><p class="label">validation checks passed after loading</p></div>
+<div class="tile"><p class="num">15.7 s</p><p class="label">to add 23,189 new rows, with no rebuild</p></div>
+<div class="tile"><p class="num">30×</p><p class="label">faster monthly trend from the aggregate fact</p></div>
+</div>
+</div>
+<div class="card rise" style="--i:3">
+<p class="h3">Real-time warehouse</p>
+<p class="sub">Kafka → Spark → ClickHouse → Grafana</p>
+<div class="tiles">
+<div class="tile"><p class="num">9,000</p><p class="label">readings processed per minute</p></div>
+<div class="tile"><p class="num">3.97 s</p><p class="label">median delay from reading to alert</p></div>
+<div class="tile"><p class="num warn">25 / 25</p><p class="label">injected bad events caught and rejected</p></div>
+<div class="tile"><p class="num">495</p><p class="label">high-risk results, exactly as in batch</p></div>
+</div>
+</div>
+</div>
+<div class="foot"><p class="foot-t">AquaStream</p><p class="foot-t">04 / 07</p></div>
+<aside>Two warehouses for two jobs. The batch warehouse in PostgreSQL holds the full history: 3.77 million facts, all eleven validation checks passed, and new months load incrementally. December’s 23,189 rows were added in 15.7 seconds with no rebuild. A pre-aggregated monthly fact makes the trend query 30 times faster (6.6 s down to 0.2 s). The streaming warehouse answers a different question: is something going wrong right now? We replayed all of December 2025 as a live stream through Kafka and Spark into ClickHouse, at about 9,000 readings a minute, with alerts in under 4 seconds. It rejected all 25 bad events we injected, and it found exactly the same 495 high-risk results as the batch warehouse. Two independent pipelines agree.</aside>
+</section>

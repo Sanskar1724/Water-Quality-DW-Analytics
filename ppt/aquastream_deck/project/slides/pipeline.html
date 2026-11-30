@@ -1,0 +1,16 @@
+<section id="pipeline" data-transition="fade">
+<p class="eyebrow rise">02 · THE METHOD</p>
+<h2 class="title rise" style="--i:1">One pipeline, from raw file to live alerts</h2>
+<div class="grid4">
+<div class="card rise" style="--i:2"><p class="step">01</p><p class="h3">Profile</p><p class="label">Mapped gaps, units and outliers in 4.96M rows</p><p class="tag">Python · DuckDB</p></div>
+<div class="card rise" style="--i:3"><p class="step">02</p><p class="h3">Clean</p><p class="label">Fixed units; filled missing labels with a Decision Tree</p><p class="tag">0 rows deleted</p></div>
+<div class="card rise" style="--i:4"><p class="step">03</p><p class="h3">Explore</p><p class="label">EDA on trends, seasons and regions; kept useful features</p><p class="tag">Chi² · Cramér’s V</p></div>
+<div class="card rise" style="--i:5"><p class="step">04</p><p class="h3">Model</p><p class="label">Fact constellation: detail + monthly facts, shared dimensions</p><p class="tag">Star schema</p></div>
+<div class="card rise" style="--i:6"><p class="step">05</p><p class="h3">Batch DW</p><p class="label">3.77M facts loaded; 11 of 11 checks passed</p><p class="tag">PostgreSQL · Docker</p></div>
+<div class="card rise" style="--i:7"><p class="step">06</p><p class="h3">Real-time DW</p><p class="label">Each new reading becomes an alert in about 4 s</p><p class="tag">Kafka · Spark</p></div>
+<div class="card rise" style="--i:8"><p class="step">07</p><p class="h3">OLAP &amp; mining</p><p class="label">16 OLAP queries; regression, tree and rules</p><p class="tag">SQL · scikit-learn</p></div>
+<div class="card rise" style="--i:9"><p class="step">08</p><p class="h3">Dashboard</p><p class="label">Every result in one interactive web page</p><p class="tag">React · Vercel</p></div>
+</div>
+<div class="foot"><p class="foot-t">AquaStream</p><p class="foot-t">03 / 07</p></div>
+<aside>Eight steps, each feeding the next. We profiled the raw file first, so every cleaning rule was based on evidence. Cleaning deleted nothing: each excluded reading keeps a documented reason, and missing labels such as equipment type were filled by a Decision Tree, which beat Naive Bayes on agencies it had never seen (88% against 80% accuracy). EDA and feature selection decided what the warehouse should hold. The warehouse is a fact constellation: a detail fact for every reading and a monthly fact for fast reporting. On top of it sit OLAP, three mining models and the dashboard. A streaming warehouse runs alongside for live alerts.</aside>
+</section>

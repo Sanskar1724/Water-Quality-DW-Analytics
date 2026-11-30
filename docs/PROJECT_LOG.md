@@ -228,3 +228,9 @@ Working rule: **explain each step first, then build it, then walk through the re
 - **Data:** `scripts/build_data.py` writes ~0.9 MB of JSON from the result tables and the analytical mart (same numbers as the notebooks: 3,772,033 ready rows, 7.76% exceedance, 2.59% high-risk; tree confusion matrix 151,252 / 50,661 / 785 / 8,657).
 - **Checked:** production build passes (226 KB gzip); every section viewed in the browser at desktop and phone width; no console errors during the live replay.
 - **Fixes:** animations no longer hide content if they don't run; the alert feed duplicated items (state updater with side effects) → position kept in a ref; sideways scroll on phones from gauge wave paths → `overflow-x: clip`.
+
+## 2026-12-01: 7-slide presentation deck (`ppt/aquastream_deck/`)
+- **What:** A short presentation deck (cover, problem, method, two warehouses, findings, mining, answer) in the same deep-ocean look as the web dashboard, with speaker notes on every slide. It lives as a claude.ai Slides deck (exports to .pptx/PDF); the slide sources are in `ppt/aquastream_deck/project/`.
+- **Numbers used:** all from the result tables (7.76% exceedance, 2.59% high-risk, DO 18.2%, South 16.4%, DO summer 25.9% vs winter 7.7%, GB R² 0.64, tree recall 91.7%, top rule lift 5.5, stream 9,000/min with a 3.97 s median).
+- **Checked:** every slide rendered at 1920×1080; fonts load, no text overflow. Fixed: the pipeline grid crowded the footer (shorter card titles); the closing slide was top-heavy (content centred).
+- **To fill:** `[Team members]` (slide 1) and `[Vercel link]` (slide 7).
