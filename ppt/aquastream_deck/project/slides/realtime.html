@@ -1,0 +1,24 @@
+<section id="realtime" class="alt" data-transition="fade">
+<p class="eyebrow rise">STEP 7 · REAL-TIME DATA WAREHOUSE</p>
+<h2 class="title rise" style="--i:1">From reading to alert in four seconds</h2>
+<div class="flow rise" style="--i:2">
+<div class="fnode"><p class="tag">1 · PRODUCER</p><p class="h4">Python</p><p class="label">Replays December 2025 in time order</p></div>
+<p class="farrow">→</p>
+<div class="fnode"><p class="tag">2 · BUFFER</p><p class="h4">Kafka</p><p class="label">Holds events in a topic</p></div>
+<p class="farrow">→</p>
+<div class="fnode"><p class="tag">3 · PROCESS</p><p class="h4">Spark</p><p class="label">Validates, flags, 1-hour windows every 5 s</p></div>
+<p class="farrow">→</p>
+<div class="fnode"><p class="tag">4 · STORE</p><p class="h4">ClickHouse</p><p class="label">Events, windows and rejects</p></div>
+<p class="farrow">→</p>
+<div class="fnode"><p class="tag">5 · SHOW</p><p class="h4">Grafana</p><p class="label">8 live KPIs and alert panels</p></div>
+</div>
+<div class="grid4">
+<div class="tile rise" style="--i:3"><p class="num">9,000</p><p class="label">readings processed per minute</p></div>
+<div class="tile rise" style="--i:4"><p class="num">3.97 s</p><p class="label">median delay to alert (p99 6.86 s)</p></div>
+<div class="tile rise" style="--i:5"><p class="num warn">25 / 25</p><p class="label">injected bad events caught and rejected</p></div>
+<div class="tile rise" style="--i:6"><p class="num">495 = 495</p><p class="label">high-risk results, same as the batch DW</p></div>
+</div>
+<p class="note rise" style="--i:7">A simulation: real December 2025 data replayed as a live stream, with the whole stack in Docker on one laptop.</p>
+<div class="foot"><p class="foot-t">Folder: 07_dw_realtime/</p><p class="foot-t">10 / 13</p></div>
+<aside>The batch warehouse answers “what happened”. The real-time warehouse answers “is something going wrong right now?”. A Python producer replays December 2025 in time order into Kafka, which buffers the events. Spark Structured Streaming reads them in five-second micro-batches, rejects bad events, flags exceedances and high risk, and builds one-hour windows. Results land in ClickHouse, a fast column store, and Grafana shows eight live KPIs. It handled about 9,000 readings a minute with a median of under four seconds from reading to alert. It caught all 25 bad events we injected on purpose, and it found exactly the same 495 high-risk results as the batch warehouse: two independent pipelines, one answer.</aside>
+</section>

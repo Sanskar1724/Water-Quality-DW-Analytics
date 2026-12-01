@@ -1,0 +1,32 @@
+<section id="eda" class="alt" data-transition="fade">
+<p class="eyebrow rise">STEP 3 · EXPLORATORY DATA ANALYSIS</p>
+<h2 class="title rise" style="--i:1">What is normal, and when does it break?</h2>
+<div class="grid3">
+<div class="card rise" style="--i:2">
+<p class="h3">Typical water</p>
+<div class="kv"><p class="kv-k">Temperature</p><p class="kv-v">17.3 °C</p></div>
+<div class="kv"><p class="kv-k">Dissolved oxygen</p><p class="kv-v">8.0 mg/L</p></div>
+<div class="kv"><p class="kv-k">pH</p><p class="kv-v">7.8</p></div>
+<div class="kv"><p class="kv-k">Turbidity</p><p class="kv-v">4.3 NTU</p></div>
+<div class="kv"><p class="kv-k">Conductivity</p><p class="kv-v">107 µS/cm</p></div>
+<div class="kv"><p class="kv-k">Nitrate</p><p class="kv-v">0.40 mg/L</p></div>
+<p class="label">Medians after cleaning: close to textbook values, so the cleaning worked.</p>
+</div>
+<div class="card rise" style="--i:3">
+<p class="h3">Low-oxygen failures</p>
+<div class="vbars">
+<div class="vcol"><p class="vval">7.7%</p><div class="vbar" style="height:77px"></div><p class="vlab">Winter</p></div>
+<div class="vcol"><p class="vval">9.6%</p><div class="vbar" style="height:96px"></div><p class="vlab">Spring</p></div>
+<div class="vcol"><p class="vval">25.9%</p><div class="vbar warn" style="height:260px"></div><p class="vlab">Summer</p></div>
+<div class="vcol"><p class="vval">18.1%</p><div class="vbar warn" style="height:181px"></div><p class="vlab">Autumn</p></div>
+</div>
+<p class="label">Share of dissolved-oxygen readings below 5 mg/L. The summer jump repeats in 2024 and 2025.</p>
+</div>
+<div class="facts">
+<div class="card rise" style="--i:4"><p class="h3">Temperature vs DO</p><p class="num sm">−0.63</p><p class="label">Warm water holds less oxygen. The data follows the physics saturation curve, so it can be trusted.</p></div>
+<div class="card rise" style="--i:5"><p class="h3">Rate, not count</p><p class="num sm warn">2% vs 19%</p><p class="label">Wisconsin has 30% of all data but a 2% failure rate; Florida, Georgia and Alabama reach 18–20%.</p></div>
+</div>
+</div>
+<div class="foot"><p class="foot-t">Folder: 02_eda/</p><p class="foot-t">06 / 13</p></div>
+<aside>EDA is getting to know the data before building anything. First, what is normal: about 17 degrees, 8 milligrams of oxygen per litre, pH 7.8. These medians match textbook values, which tells us the cleaning worked. Second, when it breaks: low-oxygen failures rise from 7.7% in winter to 25.9% in summer, and that pattern repeats in both years. Third, why: temperature and oxygen have a correlation of minus 0.63, exactly the physics of warm water holding less oxygen. Finally, a rule we kept for the whole project: compare rates, not counts. Wisconsin dominates the data by volume but has one of the lowest failure rates, while southern states reach 18 to 20%.</aside>
+</section>

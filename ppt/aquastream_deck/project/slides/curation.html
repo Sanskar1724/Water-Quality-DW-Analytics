@@ -1,0 +1,32 @@
+<section id="curation" data-transition="fade">
+<p class="eyebrow rise">STEP 2 · DATA CURATION</p>
+<h2 class="title rise" style="--i:1">Clean without deleting a single row</h2>
+<div class="grid2">
+<div class="card rise" style="--i:2">
+<p class="h3">Where the 4.96M rows went</p>
+<div class="stack"><div class="seg ready" style="width:76.1%"></div><div class="seg summary" style="width:18.3%"></div><div class="seg out" style="width:5.6%"></div></div>
+<div class="legend">
+<div class="lg-row"><div class="swatch" style="background:#3EC6E0"></div><p class="lg-name">Analysis-ready readings</p><p class="lg-val">3,772,033 · 76.1%</p></div>
+<div class="lg-row"><div class="swatch" style="background:#2B7FA3"></div><p class="lg-name">Daily summaries (own fact)</p><p class="lg-val">908,630 · 18.3%</p></div>
+<div class="lg-row"><div class="swatch" style="background:#F4A259"></div><p class="lg-name">Excluded, with a reason</p><p class="lg-val">277,575 · 5.6%</p></div>
+</div>
+<div class="fact"><p class="fact-k">Units</p><p class="fact-v">902,542 rows converted to one unit each</p></div>
+<div class="fact"><p class="fact-k">Errors</p><p class="fact-v">Impossible values fell from 14,780 to 5,014: most were wrong units</p></div>
+<div class="fact"><p class="fact-k">Places</p><p class="fact-v">96.6% of sites mapped to a U.S. state and region</p></div>
+</div>
+<div class="card rise" style="--i:3">
+<p class="h3">Filling missing labels</p>
+<p class="sub">Accuracy on agencies the model never saw · bar: 70%</p>
+<table class="tbl">
+<tr><th style="width:34%">Label</th><th style="width:20%">Tree</th><th style="width:20%">Bayes</th><th style="width:26%">Decision</th></tr>
+<tr><td>Equipment group</td><td>88.1%</td><td>79.7%</td><td style="color:#3EC6E0">Tree used</td></tr>
+<tr><td>Water type</td><td>98.8%</td><td>22.7%</td><td style="color:#F4A259">Not used</td></tr>
+<tr><td>Time band</td><td>58.2%</td><td>56.2%</td><td style="color:#F4A259">Not used</td></tr>
+</table>
+<p class="label">Water type: a plain guess (“Surface Water”) already scores 98%, so the tree adds too little. Time band: below the bar. Those labels are marked “Not Reported”.</p>
+<p class="label">Measurements are never invented: a missing pH stays missing.</p>
+</div>
+</div>
+<div class="foot"><p class="foot-t">Folder: 01_profiling_curation/</p><p class="foot-t">05 / 13</p></div>
+<aside>Curation is the treatment. Every problem from profiling gets a written rule, and the golden rule is that nothing is deleted. All 4.96 million rows are still in the clean file. An exclusion_reason column says why a row is left out of analysis, so every number is traceable. 76% of rows are analysis-ready. The biggest group set aside is not an error: daily summaries are a different kind of row and get their own fact table. Unit fixes alone removed two thirds of the “impossible” values. For missing descriptive labels, models had to earn their place. The Decision Tree beat Naive Bayes, which fails on new agencies because it treats each clue as independent, and the tree was used only for equipment group. Elsewhere we wrote “Not Reported” instead of guessing.</aside>
+</section>

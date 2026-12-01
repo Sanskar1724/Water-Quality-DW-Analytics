@@ -88,6 +88,59 @@ section.alt { background: var(--deep); }
 .statement .card { background: var(--ink); border-color: var(--ink); }
 .statement .foot-t { color: var(--ink); }
 
+/* ---------- folder slides ---------- */
+.grid5 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 20px; }
+.h4 { font-family: var(--head); font-size: 30px; font-weight: 600; line-height: 1.2; color: var(--foam); margin: 0; }
+.num.sm { font-size: 52px; }
+.note { font-family: var(--sans); font-size: 26px; line-height: 1.4; color: var(--mist); margin: 0; }
+
+.stack { display: flex; height: 56px; border-radius: 12px; overflow: hidden; }
+.seg { height: 56px; }
+.seg.ready { background: var(--aqua); }
+.seg.summary { background: #2B7FA3; }
+.seg.out { background: var(--sun); }
+.legend { display: flex; flex-direction: column; gap: 10px; }
+.lg-row { display: flex; align-items: center; gap: 14px; }
+.swatch { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+.lg-name { font-family: var(--sans); font-size: 26px; color: var(--foam); margin: 0; flex: 1; }
+.lg-val { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--foam); margin: 0; }
+
+.tbl { width: 100%; font-family: var(--sans); font-size: 24px; color: var(--foam); }
+
+.kv { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 10px; }
+.kv-k { font-family: var(--sans); font-size: 26px; color: var(--foam); margin: 0; }
+.kv-v { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--aqua); margin: 0; }
+
+.vbars { display: flex; align-items: flex-end; gap: 20px; height: 340px; }
+.vcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; }
+.vval { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--foam); margin: 0; }
+.vbar { width: 100%; border-radius: 10px; background: var(--aqua); }
+.vbar.warn { background: var(--sun); }
+.vlab { font-family: var(--sans); font-size: 24px; color: var(--mist); margin: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { font-family: var(--mono); font-size: 24px; color: var(--foam); background: #16405D; padding: 6px 14px; border-radius: 20px; margin: 0; }
+.chip.more { background: #0A2537; color: var(--mist); }
+.warnbox { box-sizing: border-box; border: 2px solid var(--sun); border-radius: 16px; padding: 18px 24px; background: #0A2537; }
+
+.diagram { position: relative; width: 1664px; height: 520px; flex: none; }
+.wires { position: absolute; left: 0; top: 0; width: 1664px; height: 520px; }
+.node { position: absolute; box-sizing: border-box; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; display: flex; flex-direction: column; gap: 4px; }
+.node.fact { background: #123B57; border: 2px solid var(--aqua); }
+.node-name { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--aqua); margin: 0; }
+.node.fact .node-name { color: var(--foam); }
+.node-t { font-family: var(--sans); font-size: 24px; line-height: 1.35; color: var(--mist); margin: 0; }
+
+.flow { display: flex; align-items: stretch; }
+.fnode { flex: 1; box-sizing: border-box; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+.farrow { font-family: var(--head); font-size: 44px; color: var(--aqua); margin: 0; width: 56px; flex: none; text-align: center; align-self: center; }
+
+.steps { display: flex; flex-direction: column; gap: 12px; }
+.srow { display: flex; gap: 16px; align-items: baseline; }
+.snum { font-family: var(--mono); font-size: 24px; font-weight: 700; color: var(--aqua); margin: 0; width: 36px; flex: none; }
+.stxt { font-family: var(--sans); font-size: 24px; line-height: 1.35; color: var(--mist); margin: 0; }
+.stxt b { color: var(--foam); }
+
 /* ---------- motion: plain rule is the finished look ---------- */
 .rise { animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0px); } }

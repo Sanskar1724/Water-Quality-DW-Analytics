@@ -1,0 +1,38 @@
+<section id="batch" data-transition="fade">
+<p class="eyebrow rise">STEP 6 · BATCH DATA WAREHOUSE</p>
+<h2 class="title rise" style="--i:1">Loaded once, checked twice, queried fast</h2>
+<div class="grid2">
+<div class="card rise" style="--i:2">
+<p class="h3">How the data gets in</p>
+<p class="sub">PostgreSQL in Docker · SQL + Python ETL</p>
+<div class="steps">
+<div class="srow"><p class="snum">1</p><p class="stxt"><b>Stage:</b> copy the curated file into staging tables</p></div>
+<div class="srow"><p class="snum">2</p><p class="stxt"><b>Dimensions:</b> give every site, date and parameter a surrogate key</p></div>
+<div class="srow"><p class="snum">3</p><p class="stxt"><b>Facts:</b> 3.75M readings in 354 s, then December added incrementally</p></div>
+<div class="srow"><p class="snum">4</p><p class="stxt"><b>Aggregate:</b> build the monthly fact from the detail fact</p></div>
+<div class="srow"><p class="snum">5</p><p class="stxt"><b>Validate:</b> counts, orphan keys, duplicates and totals</p></div>
+</div>
+<div class="tiles">
+<div class="tile"><p class="num">11 / 11</p><p class="label">validation checks passed</p></div>
+<div class="tile"><p class="num">15.7 s</p><p class="label">to add 23,189 December rows</p></div>
+</div>
+</div>
+<div class="card rise" style="--i:3">
+<p class="h3">Query time on 3.77M facts</p>
+<p class="sub">Median of 3 runs</p>
+<div class="bars">
+<div class="bar-row"><p class="bar-name">Org coverage</p><div class="track"><div class="fill" style="width:100%"></div></div><p class="bar-val">8.66 s</p></div>
+<div class="bar-row"><p class="bar-name">Monthly trend</p><div class="track"><div class="fill" style="width:76%"></div></div><p class="bar-val">6.56 s</p></div>
+<div class="bar-row"><p class="bar-name">Seasonal</p><div class="track"><div class="fill" style="width:54%"></div></div><p class="bar-val">4.64 s</p></div>
+<div class="bar-row"><p class="bar-name">Site compare</p><div class="track"><div class="fill" style="width:39%"></div></div><p class="bar-val">3.36 s</p></div>
+<div class="bar-row"><p class="bar-name">Water type</p><div class="track"><div class="fill" style="width:20%"></div></div><p class="bar-val">1.71 s</p></div>
+<div class="bar-row"><p class="bar-name">Worst sites</p><div class="track"><div class="fill" style="width:18%"></div></div><p class="bar-val">1.53 s</p></div>
+<div class="bar-row"><p class="bar-name">By region</p><div class="track"><div class="fill" style="width:14%"></div></div><p class="bar-val">1.22 s</p></div>
+<div class="bar-row"><p class="bar-name">Monthly fact</p><div class="track"><div class="fill warn" style="width:3%"></div></div><p class="bar-val">0.22 s</p></div>
+</div>
+<p class="label">The same monthly trend takes 6.56 s from the detail fact but 0.22 s from the monthly fact: 30× faster.</p>
+</div>
+</div>
+<div class="foot"><p class="foot-t">Folder: 05_dw_batch/</p><p class="foot-t">09 / 13</p></div>
+<aside>The batch warehouse is PostgreSQL running in Docker. Loading follows the classic ETL order: staging tables first, then dimensions with surrogate keys, then the facts, then the monthly aggregate built from the detail fact inside the warehouse. The first load of 3.75 million readings took about six minutes. December was then added as an incremental load, 23,189 rows in 15.7 seconds with no rebuild, which is how a real warehouse grows. Eleven validation checks confirm that row counts match, no fact points to a missing dimension, there are no duplicates, and totals agree with staging. On the right, the same monthly-trend question runs 30 times faster on the monthly fact: the payoff of the constellation design.</aside>
+</section>

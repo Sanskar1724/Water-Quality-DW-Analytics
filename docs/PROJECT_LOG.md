@@ -234,3 +234,8 @@ Working rule: **explain each step first, then build it, then walk through the re
 - **Numbers used:** all from the result tables (7.76% exceedance, 2.59% high-risk, DO 18.2%, South 16.4%, DO summer 25.9% vs winter 7.7%, GB R² 0.64, tree recall 91.7%, top rule lift 5.5, stream 9,000/min with a 3.97 s median).
 - **Checked:** every slide rendered at 1920×1080; fonts load, no text overflow. Fixed: the pipeline grid crowded the footer (shorter card titles); the closing slide was top-heavy (content centred).
 - **To fill:** `[Team members]` (slide 1) and `[Vercel link]` (slide 7).
+
+## 2026-12-01 (later): Deck expanded to 13 slides, one per folder
+- **What:** Added slides for profiling, curation, EDA, feature selection, the dimensional model (fact-constellation diagram), the batch DW (load steps + query-time bars) and the real-time DW (5-stage flow + KPIs); the old combined "warehouses" slide was split into the batch and real-time slides. Each slide footer names its folder; page numbers now run to 13. Slide 13 shows the live dashboard link.
+- **Checked:** all 13 slides rendered at 1920×1080; no overflow, all content above the footer. Fixed: the dimensional-model title wrapped and squeezed the diagram (shorter title, diagram no longer shrinks).
+- **Not covered:** `06_dw_distributed/` is empty on this machine (the teammate's Citus part), so it has no slide; it is listed under "What's next".

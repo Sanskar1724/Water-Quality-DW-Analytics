@@ -1,5 +1,5 @@
 <section id="mining" class="alt" data-transition="fade">
-<p class="eyebrow rise">05 · DATA MINING</p>
+<p class="eyebrow rise">STEP 9 · DATA MINING</p>
 <h2 class="title rise" style="--i:1">Three models, tested on unseen months</h2>
 <p class="lead rise" style="--i:2">All three read the analytical mart built from the warehouse (3.77M rows), trained on Jan 2024 – Jun 2025 and tested on Jul – Dec 2025.</p>
 <div class="grid3">
@@ -22,6 +22,6 @@
 <p class="label">the normal rate: Temperature + South + Summer leads to an exceedance in 43% of cases. Apriori and FP-Growth agree on 7,560 patterns.</p>
 </div>
 </div>
-<div class="foot"><p class="foot-t">AquaStream</p><p class="foot-t">06 / 07</p></div>
+<div class="foot"><p class="foot-t">Folder: 09_mining/</p><p class="foot-t">12 / 13</p></div>
 <aside>Every model reads the analytical mart exported from the warehouse, not the raw file, and is tested on six months it never saw, as a real deployment would be. Regression: Gradient Boosting explains 64% of the variation in dissolved oxygen, with an error of about 1.6 mg/L; temperature alone explains only 20%. Decision tree: it catches 91.7% of high-risk readings. We pruned it from 1,821 leaves to 275 so it generalises instead of memorising. Precision is 14.6%, a deliberate trade-off: for a safety alert, a missed danger costs far more than checking a false alarm. Association rules: Apriori and FP-Growth found the same 7,560 patterns, and the strongest one, Temperature in the South in Summer, is 5.5 times more likely than normal to break a limit. It confirms the OLAP findings independently.</aside>
 </section>

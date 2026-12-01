@@ -1,0 +1,25 @@
+<section id="features" data-transition="fade">
+<p class="eyebrow rise">STEP 4 · FEATURE SELECTION</p>
+<h2 class="title rise" style="--i:1">Choosing the clues by majority vote</h2>
+<p class="lead rise" style="--i:2">Correlation, mutual information, ANOVA, VIF, Chi² / Cramér’s V, Random Forest importance and RFE-CV each score every candidate. A clue stays only if most of them rank it highly.</p>
+<div class="grid3">
+<div class="card rise" style="--i:3">
+<p class="tag">REGRESSION · TARGET: DISSOLVED OXYGEN</p>
+<div class="chips"><p class="chip">temperature</p><p class="chip">prev_do</p><p class="chip">latitude</p><p class="chip">pH</p><p class="chip">water_type</p><p class="chip">month</p><p class="chip">season</p><p class="chip">region</p></div>
+<p class="label">Kept with at least 4 of 6 votes</p>
+</div>
+<div class="card rise" style="--i:4">
+<p class="tag">DECISION TREE · TARGET: HIGH RISK</p>
+<div class="chips"><p class="chip">parameter</p><p class="chip">prev_result</p><p class="chip">prev_high_risk</p><p class="chip">co_ph</p><p class="chip">latitude</p><p class="chip">has_co_temp</p><p class="chip more">+9 more</p></div>
+<p class="label">Kept with at least 3 of 5 votes</p>
+</div>
+<div class="card rise" style="--i:5">
+<p class="tag">ASSOCIATION RULES · ITEMS</p>
+<div class="chips"><p class="chip">region</p><p class="chip">parameter</p><p class="chip">season</p><p class="chip">equipment</p><p class="chip">water type</p><p class="chip">time band</p><p class="chip">weekend</p></div>
+<p class="label">Kept where Cramér’s V ≥ 0.05</p>
+</div>
+</div>
+<div class="warnbox rise" style="--i:6"><p class="note"><b class="warm">Blocked as data leakage:</b> the reading’s own value, result band and exceedance flag. They contain the answer, like seeing the answer key before the exam.</p></div>
+<div class="foot"><p class="foot-t">Folder: 03_feature_selection/</p><p class="foot-t">07 / 13</p></div>
+<aside>Before training models we decide which clues they may use, like picking a cricket team where the coach, captain and analyst each rank players and only those on most lists are selected. Several independent methods score every candidate feature, and a feature is kept only when most of them agree. The result, selected_features.json, is shared by all three models. For predicting oxygen, temperature and the previous day’s oxygen matter most. For flagging high risk, the site’s previous result matters. Just as important is what we blocked: any feature that secretly contains the answer, such as the reading’s own value. That is data leakage, and it would make the models look far better than they really are.</aside>
+</section>
