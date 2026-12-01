@@ -7,7 +7,7 @@
 <div class="stack"><div class="seg ready" style="width:76.1%"></div><div class="seg summary" style="width:18.3%"></div><div class="seg out" style="width:5.6%"></div></div>
 <div class="legend">
 <div class="lg-row"><div class="swatch" style="background:#3EC6E0"></div><p class="lg-name">Analysis-ready readings</p><p class="lg-val">3,772,033 · 76.1%</p></div>
-<div class="lg-row"><div class="swatch" style="background:#2B7FA3"></div><p class="lg-name">Daily summaries (own fact)</p><p class="lg-val">908,630 · 18.3%</p></div>
+<div class="lg-row"><div class="swatch" style="background:#2B7FA3"></div><p class="lg-name">Daily summaries (kept apart)</p><p class="lg-val">908,630 · 18.3%</p></div>
 <div class="lg-row"><div class="swatch" style="background:#F4A259"></div><p class="lg-name">Excluded, with a reason</p><p class="lg-val">277,575 · 5.6%</p></div>
 </div>
 <div class="fact"><p class="fact-k">Units</p><p class="fact-v">902,542 rows converted to one unit each</p></div>
@@ -28,5 +28,5 @@
 </div>
 </div>
 <div class="foot"><p class="foot-t">Folder: 01_profiling_curation/</p><p class="foot-t">05 / 13</p></div>
-<aside>Curation is the treatment. Every problem from profiling gets a written rule, and the golden rule is that nothing is deleted. All 4.96 million rows are still in the clean file. An exclusion_reason column says why a row is left out of analysis, so every number is traceable. 76% of rows are analysis-ready. The biggest group set aside is not an error: daily summaries are a different kind of row and get their own fact table. Unit fixes alone removed two thirds of the “impossible” values. For missing descriptive labels, models had to earn their place. The Decision Tree beat Naive Bayes, which fails on new agencies because it treats each clue as independent, and the tree was used only for equipment group. Elsewhere we wrote “Not Reported” instead of guessing.</aside>
+<aside>Curation is the treatment. Every problem from profiling gets a written rule, and the golden rule is that nothing is deleted. All 4.96 million rows are still in the clean file. An exclusion_reason column says why a row is left out of analysis, so every number is traceable. 76% of rows are analysis-ready. The biggest group set aside is not an error: daily summaries are a different kind of row (a different grain), so they are kept apart from single readings and stay in the clean file, flagged. Unit fixes alone removed two thirds of the “impossible” values. For missing descriptive labels, models had to earn their place. The Decision Tree beat Naive Bayes, which fails on new agencies because it treats each clue as independent, and the tree was used only for equipment group. Elsewhere we wrote “Not Reported” instead of guessing.</aside>
 </section>
