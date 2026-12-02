@@ -239,3 +239,8 @@ Working rule: **explain each step first, then build it, then walk through the re
 - **What:** Added slides for profiling, curation, EDA, feature selection, the dimensional model (fact-constellation diagram), the batch DW (load steps + query-time bars) and the real-time DW (5-stage flow + KPIs); the old combined "warehouses" slide was split into the batch and real-time slides. Each slide footer names its folder; page numbers now run to 13. Slide 13 shows the live dashboard link.
 - **Checked:** all 13 slides rendered at 1920×1080; no overflow, all content above the footer. Fixed: the dimensional-model title wrapped and squeezed the diagram (shorter title, diagram no longer shrinks).
 - **Not covered:** `06_dw_distributed/` is empty on this machine (the teammate's Citus part), so it has no slide; it is listed under "What's next".
+
+## 2026-12-02: Submission package (code, PPT, report)
+- **Code:** `submission/AquaStream_Code.zip` built with `git archive` from the committed repo (466 files, 22.6 MB): no data files, `node_modules` or secrets. The `submission/` folder is kept out of Git (local only).
+- **PPT:** the 13-slide deck's cover now lists the group (Mohit Bankhele, Suraj Aglave, Sanskar Chandawar, Aditya Patil); export to `.pptx` from the deck's Share menu.
+- **Report:** the team has its own report; a draft written here (`docs/PROJECT_REPORT.md`) is kept local, not committed.
